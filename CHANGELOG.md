@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- Declare support for DSH `0.3.0-rc.2` so the host no longer rejects the plugin on activation. The `0.2.3` range remains supported.
+- Apply the reserve only while it fits within `--dsh-chat-end-reserve-max` so narrow windows keep the host layout at the intended column width instead of squeezing it to the start edge or leaving empty end padding.
+
+### Internal
+
+- Add a host contract check that verifies the conversation slot, the chat-end CSS properties, the Session panel reserve, and the module loader in a DSH tree, and that `engines.dsh` accepts that tree's version.
+- Pin the tested DSH versions and the absence of a client isolation opt-in in tests.
+
 ## [v0.1.1] - 2026-11-25
 
 ### Added
@@ -24,5 +36,6 @@ All notable changes to this project are documented here.
 
 - A DSH plugin that keeps the conversation transcript and composer centered in the space beside the docked Session panel, instead of pinning them to the start edge.
 
+[Unreleased]: https://github.com/dkmnx/dsh-session-panel-centering/compare/v0.1.1...HEAD
 [v0.1.1]: https://github.com/dkmnx/dsh-session-panel-centering/compare/v0.1.0...v0.1.1
 [v0.1.0]: https://github.com/dkmnx/dsh-session-panel-centering/compare/4076387...v0.1.0
