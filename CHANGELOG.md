@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [v0.1.2] - 2026-12-14
 
 ### Fixed
 
@@ -36,6 +36,6 @@ All notable changes to this project are documented here.
 
 - A DSH plugin that keeps the conversation transcript and composer centered in the space beside the docked Session panel, instead of pinning them to the start edge.
 
-[Unreleased]: https://github.com/dkmnx/dsh-session-panel-centering/compare/v0.1.1...HEAD
+[v0.1.2]: https://github.com/dkmnx/dsh-session-panel-centering/compare/v0.1.1...v0.1.2
 [v0.1.1]: https://github.com/dkmnx/dsh-session-panel-centering/compare/v0.1.0...v0.1.1
 [v0.1.0]: https://github.com/dkmnx/dsh-session-panel-centering/compare/4076387...v0.1.0
