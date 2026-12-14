@@ -6,11 +6,17 @@ window.__ModuleLoader__.load({
     const ID = 'dsh-session-panel-centering';
 
     // DSH centers the transcript in the full viewport and reserves a minimum
-    // end gutter. Padding the scrollport by that reserve re-centers the
-    // column in the space left of the docked Session panel.
+    // end gutter. Padding the scrollport by that reserve only while it fits
+    // within the host maximum re-centers the column beside the panel.
     const CSS = `
       [data-conversation-content] {
-        --dsh-chat-end-inset: var(--dsh-chat-end-reserve, 0px) !important;
+        --dsh-chat-end-inset: min(
+          var(--dsh-chat-end-reserve, 0px),
+          max(
+            0px,
+            calc((var(--dsh-chat-end-reserve-max, var(--dsh-chat-end-reserve, 0px)) - var(--dsh-chat-end-reserve, 0px)) * 10000000 + 1000px)
+          )
+        ) !important;
       }
     `;
 

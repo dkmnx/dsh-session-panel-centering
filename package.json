@@ -19,9 +19,10 @@
   },
   "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "LICENSE", "assets/*.png"],
   "scripts": {
-    "check": "npm pack --dry-run && node --test tests/client.test.js"
+    "check": "npm pack --dry-run && node --test tests/client.test.js tests/host-contract.test.js",
+    "check:host": "node scripts/check-host-contract.mjs"
   },
-  "engines": { "dsh": "^0.2.3-alpha.2" },
+  "engines": { "dsh": "^0.2.3-alpha.2 || ^0.3.0-rc.2" },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
