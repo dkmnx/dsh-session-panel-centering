@@ -3,6 +3,7 @@
 // reintroduces the start-edge pinning described in README.md. This test drives
 // the same module-loader boundary DSH uses, so it needs no production seam.
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
 let moduleDefinition
@@ -57,6 +58,16 @@ test('injects the centering style into the conversation composer dock', () => {
   assert.match(style.props.children, /\[data-conversation-content\]/)
   assert.match(
     style.props.children,
-    /--dsh-chat-end-inset:\s*var\(--dsh-chat-end-reserve,\s*0px\)\s*!important/,
+    /--dsh-chat-end-inset:\s*min\(\s*var\(--dsh-chat-end-reserve,\s*0px\),\s*max\(\s*0px,\s*calc\(\(\s*var\(--dsh-chat-end-reserve-max,\s*var\(--dsh-chat-end-reserve,\s*0px\)\)\s*-\s*var\(--dsh-chat-end-reserve,\s*0px\)\s*\)\s*\*\s*10000000\s*\+\s*1000px\s*\)\s*\)\s*\)\s*!important/,
   )
+})
+
+test('does not opt into client isolation', () => {
+  const patch = readFileSync(
+    new URL('../cordis.patch.yml', import.meta.url),
+    'utf8',
+  )
+  const client = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+  assert.doesNotMatch(patch, /__unstable_enable_client_isolation/)
+  assert.doesNotMatch(client, /__unstable_enable_client_isolation/)
 })
